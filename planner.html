@@ -1,0 +1,157 @@
+<title>2027 Planner</title>
+<meta name="claude:search" content="A year planner for 2027 with study tasks, calendar and exams, savings and profit and loss, spiritual practice counters, travel lists, personal changes and a daily productivity tracker. Emerald and blue glass style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7f4ea;--soft:#b3b2cc;--line:#ffffff17;--ac:#e9b949;--em:#059669;--red:#c81e3a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 0 0,#2a1f5c,transparent),radial-gradient(900px 600px at 100% 100%,#0d4f66,transparent),#090b1c fixed;color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:14px 12px 40px}header{text-align:center}header p{display:inline-block;margin:0 10px;font-size:12px;letter-spacing:.08em;color:#f3d58c}
+h1,h2,h3,.big,.stats b{font-family:"Barlow Condensed",sans-serif;font-weight:700;margin:0}h1{font-size:44px;line-height:1.1}h2{font-size:21px;margin-bottom:8px}h3{font-size:17px;margin:6px 0}
+nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:fit-content;max-width:100%;margin:8px auto 14px;padding:5px;border-radius:30px;background:#ffffff0d;border:1px solid var(--line)}nav button{border:0;border-radius:20px;background:none}
+button,input,select{font:inherit;color:inherit;background:#ffffff0f;border:1px solid var(--line);border-radius:10px;padding:6px 11px}button{cursor:pointer}option{color:#111}:focus-visible{outline:2px solid var(--ac)}
+button.on,nav button.on{background:var(--ac);color:#1c1400;font-weight:700}button.yes{background:var(--em)}button.no{background:var(--red)}input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
+#app{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}section{grid-column:1/-1;background:#12163299;border:1px solid var(--line);border-radius:16px;padding:14px}
+@media(min-width:800px){.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}}
+.hero{background:linear-gradient(120deg,#3b2a7a,#17245c 60%,#0e1230);display:flex;justify-content:space-between;align-items:center;gap:12px}.big{font-size:clamp(56px,9vw,104px);line-height:1}
+.ring{width:110px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#15183a 58%,transparent 60%),conic-gradient(var(--ac) calc(var(--p)*1%),#ffffff26 0)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--soft)}.bars i{display:block;border-radius:5px;background:var(--ac);min-height:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row input[type=text]{flex:1;min-width:140px}
+ul{list-style:none;padding:0;margin:8px 0 0}li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}li span{flex:1;overflow-wrap:anywhere}li small{display:block;color:var(--soft)}.done b{text-decoration:line-through;opacity:.6}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}.days button{padding:3px 0;border-radius:6px}.days .sel{outline:2px solid #fff}.days .ev{border-bottom:3px solid var(--ac)}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0}.stats b{display:block;font-size:34px}#msg{text-align:center;color:var(--soft);font-size:13px;margin-bottom:8px}
+.sketch{position:fixed;right:0;bottom:0;width:min(900px,100%);opacity:.6;pointer-events:none;z-index:-1;fill:none;stroke:#f5cc6a;stroke-width:2.4;filter:drop-shadow(0 0 5px #e9b94988);stroke-linecap:round;stroke-linejoin:round}
+.wrap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;margin-top:12px}.wrap nav{flex-direction:column;flex-wrap:nowrap;align-self:start;position:sticky;top:env(safe-area-inset-top,0px);width:auto;margin:0;border-radius:16px}.wrap nav button{text-align:left}
+@media(max-width:700px){.wrap{display:block}.wrap nav{flex-direction:row;overflow-x:auto;margin-bottom:10px;position:static}.wrap nav button{flex:none}}
+section{backdrop-filter:blur(2px)}
+.datebar{display:flex;gap:6px;justify-content:center;font-size:13px}.datebar>*{padding:3px 9px}
+section{position:relative}.grip{position:absolute;top:8px;right:8px;cursor:grab;touch-action:none;padding:0 7px;opacity:.6}.drag{outline:2px dashed var(--ac);opacity:.75}nav button{user-select:none}.hero .grip{top:4px}
+</style>
+<svg class="sketch" viewBox="0 0 640 380" aria-hidden="true">
+<path d="M85 95Q160 35 235 95ZM92 95q12 16 24 0 12 16 24 0 12 16 24 0 12 16 24 0 12 16 24 0 10 14 18 0M105 100V222M215 100V232M160 65V8L220 22 160 38"/>
+<circle cx="160" cy="55" r="5"/><path d="M85 215Q150 262 240 222L262 240Q230 292 130 285Q92 272 85 215M100 245q60 30 140 2"/>
+<circle cx="165" cy="305" r="62"/><circle cx="165" cy="305" r="52"/><circle cx="165" cy="305" r="10"/><path d="M165 253V357M113 305H217M128 268L202 342M202 268L128 342M250 262L345 250"/>
+<circle cx="232" cy="155" r="13"/><circle cx="232" cy="153" r="27"/><path d="M220 144l4-18 8 9 8-9 4 18M236 128q8-24 22-18-2 16-22 18M232 169q-20 28-16 68M232 169q26 24 18 66M226 180l30 22 32-4M230 190l24 24 34-16M222 232q15 8 30 0"/>
+<circle cx="148" cy="150" r="12"/><path d="M139 140l9-16 9 16M148 163q-16 30-8 68M148 163q22 22 20 62M148 182l-32-10M112 100Q62 172 112 244ZM288 198Q400 170 532 207"/>
+<g id="h"><path d="M330 250C340 215 390 205 430 222C448 195 462 163 490 150L497 133L503 152C522 164 540 190 549 206C543 220 530 214 520 205C505 197 496 196 488 200C482 228 474 250 455 265L482 278L492 312L480 314L466 288L435 272C410 280 388 278 372 272L352 305L372 340L359 345L332 305L343 270C330 276 318 290 305 312C300 282 312 262 330 250ZM490 150C468 160 462 188 436 218M482 165q-18 4-20 20M472 185q-18 4-20 20"/><circle cx="515" cy="180" r="2"/></g>
+<use href="#h" x="48" y="14"/><use href="#h" x="88" y="30"/><path d="M40 368Q200 352 330 366T630 358"/></svg>
+<main><header><p>SHRI VILANKANI AYYANAR THUNAI</p><p>SHRI GURUVAYOORAPPAN THUNAI</p><p>CHITSABESAN THUNAI</p><h1>2027</h1><div class="datebar"><input type="date" id="pick" min="2027-01-01" max="2027-12-31" aria-label="Selected day"><button type="button" id="now">Today</button></div></header>
+<div class="wrap"><nav id="nav"></nav><div><div id="msg">Loading your planner…</div><div id="app"></div></div></div></main>
+<script>
+const D={},MN='January February March April May June July August September October November December'.split(' ');
+let tab='Today',ready=false,col=null,q=Promise.resolve();
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>{const t=iso(new Date());return t<'2027-01-01'?'2027-01-01':t>'2027-12-31'?'2027-12-31':t};
+let day=todayKey(),manual=false,dragged=false;
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
+const btn=(t,f,c)=>el('button',{type:'button',textContent:t,onclick:f,className:c||''});
+const get=k=>D[k]||{};
+async function save(k,v){if(!ready)return;D[k]=v;render();try{if(col)await(q=q.catch(()=>{}).then(()=>col.doc(k).set(D[k])));else localStorage.setItem('p27',JSON.stringify(D))}catch(e){$('msg').textContent='That change was not saved. Check your connection and try again.'}}
+const items=k=>get(k).items||[];
+const sec=(title,...kids)=>el('section',{},el('h2',{textContent:title}),...kids);
+/* fields: [name,label,type or options]; first field is the title */
+function list(k,title,fields,opt={}){
+ const inputs=fields.map(([n,l,t])=>{const i=Array.isArray(t)?el('select',{},...t.map(o=>el('option',{textContent:o}))):el('input',{type:t||'text',placeholder:l,step:'any'});if(t==='date')i.value=day;i.id=k+n;i.ariaLabel=l;return i});
+ const add=()=>{if(!inputs[0].value.trim())return inputs[0].focus();const it={id:Date.now()};fields.forEach(([n],x)=>it[n]=inputs[x].value);inputs.forEach(i=>{if(i.type==='text'||i.type==='number')i.value=''});save(k,{items:[...items(k),it]})};
+ inputs[0].onkeydown=e=>{if(e.key==='Enter')add()};
+ const change=(id,f)=>save(k,{items:items(k).map(i=>i.id===id?{...i,...f}:i)});
+ const rows=items(k).filter(opt.filter||(()=>true)).map(i=>{
+  const del=btn('Delete',()=>{if(del.textContent==='Delete')del.textContent='Confirm';else save(k,{items:items(k).filter(x=>x.id!==i.id)})});
+  let meta=fields.slice(1).map(([n])=>i[n]).filter(Boolean).join(', ');
+  if(opt.countdown&&i.date){const n=Math.round((new Date(i.date)-new Date(iso(new Date())))/864e5);meta+=n<0?' (over)':' ('+n+' days left)'}
+  return el('li',{className:i.done?'done':''},
+   opt.check?el('input',{type:'checkbox',checked:!!i.done,ariaLabel:'Done',onchange:e=>change(i.id,{done:e.target.checked})}):null,
+   el('span',{},el('b',{textContent:i[fields[0][0]]}),el('small',{textContent:meta})),
+   opt.fav?btn(i.fav?'★':'☆',()=>change(i.id,{fav:!i.fav})):null,del)});
+ return sec(title,el('div',{className:'row'},...inputs,btn('Add',add)),el('ul',{},...(rows.length?rows:[el('li',{textContent:'Nothing here yet. Add your first one above.'})])))
+}
+function calendar(cls,click){return el('div',{className:'months'},...MN.map((m,mi)=>{
+ const g=el('div',{className:'days'},...'SMTWTFS'.split('').map(c=>el('small',{textContent:c})));
+ for(let x=0;x<new Date(2027,mi,1).getDay();x++)g.append(el('i'));
+ for(let n=1;n<=new Date(2027,mi+1,0).getDate();n++){const k=iso(new Date(2027,mi,n));g.append(btn(n,()=>click(k),cls(k)+(k===day?' sel':'')))}
+ return el('div',{},el('h3',{textContent:m}),g)}))}
+const setDay=(k,v)=>{const days={...get(k).days};if(v)days[day]=v;else delete days[day];save(k,{days})};
+const vals=k=>Object.values(get(k).days||{});
+const stat=(n,l)=>el('div',{},el('b',{textContent:n}),l);
+function productive(){const v=(get('prod').days||{})[day];
+ return sec('Was '+day+' productive?',el('div',{className:'row'},btn('Yes, productive',()=>setDay('prod','y'),v==='y'?'yes':''),btn('No, missed it',()=>setDay('prod','n'),v==='n'?'no':''),btn('Clear',()=>setDay('prod'))))}
+function spirit(){const s=(get('sandhya').days||{})[day]||[],p=(get('puja').days||{})[day]||0;
+ return sec('Daily practice on '+day,el('h3',{textContent:'Sandhyavandhanam'}),el('div',{className:'row'},...['Morning','Noon','Evening'].map(t=>btn(t,()=>{const a=s.includes(t)?s.filter(x=>x!==t):[...s,t];setDay('sandhya',a.length&&a)},s.includes(t)?'on':''))),
+ el('h3',{textContent:'Puja'}),el('div',{className:'row'},btn('−',()=>setDay('puja',Math.max(0,p-1))),el('b',{textContent:p}),btn('+',()=>setDay('puja',p+1))),
+ el('div',{className:'stats'},stat(vals('sandhya').reduce((a,x)=>a+x.length,0),'sandhyavandhanam this year, of 1095'),stat(vals('puja').reduce((a,x)=>a+x,0),'pujas this year')))}
+const target=(k,t,f)=>list(k,t,f,{check:true});
+const w=(c,n)=>(n.className=c,n);
+function dash(){const d=new Date(day+'T00:00'),days=get('prod').days||{},sd=get('sandhya').days||{};
+ const t=items('dayT').filter(i=>i.date===day),done=t.filter(i=>i.done).length+(sd[day]||[]).length+((get('puja').days||{})[day]?1:0),pc=Math.round(done*100/(t.length+4));
+ const back=n=>{const x=new Date(d);x.setDate(x.getDate()-n);return x};
+ let streak=0;while(days[iso(back(streak))]==='y')streak++;
+ const ex=items('exams').filter(e=>e.date>=day).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ const ring=el('div',{className:'ring'},el('b',{className:'stats',textContent:pc+'%'}));ring.style.setProperty('--p',pc);
+ const bars=el('div',{className:'bars'},...[6,5,4,3,2,1,0].map(n=>{const x=back(n),c=(sd[iso(x)]||[]).length,b=el('i');b.style.height=c*26+'px';return el('div',{},c,b,x.getDate())}));
+ return [w('hero',el('section',{},el('div',{},el('div',{className:'big',textContent:MN[d.getMonth()].slice(0,3).toUpperCase()+' '+d.getDate()}),el('div',{textContent:d.toLocaleDateString('en-IN',{weekday:'long'})+', day score'})),ring)),
+  w('w3',target('dayT','Day targets',[['name','Target'],['date','Date','date']])),w('w3',spirit()),w('w2',productive()),
+  w('w2',sec('Sandhyavandhanam, 7 days',bars)),
+  w('w2',sec('Streak and exams',el('div',{className:'stats'},stat(streak,'productive days in a row')),el('p',{textContent:ex?'Next: '+ex.name+' on '+ex.date:'No upcoming exam added.'})))]}
+const pins=()=>get('pins').t||[];
+const last3=(a,f)=>a.slice(-3).map(f).join(', ')||'Nothing yet';
+const open_=k=>items(k).filter(i=>!i.done);
+function widget(n){const sum=t=>items('money').filter(i=>i.type===t).reduce((a,i)=>a+(+i.amt||0),0),nm=i=>i.name;
+ const line={Study:()=>open_('todo').length+' open tasks, '+open_('backlog').length+' backlogs. '+last3(open_('todo'),nm),
+ Calendar:()=>last3(items('events').filter(e=>e.date>=day).sort((a,b)=>b.date.localeCompare(a.date)),e=>e.name+' ('+e.date+')'),
+ Finance:()=>'Saved ₹'+sum('Saved')+', invested ₹'+sum('Invested')+', net P&L ₹'+(sum('Profit')-sum('Loss')),
+ Spiritual:()=>vals('sandhya').reduce((a,x)=>a+x.length,0)+' sandhyavandhanam, '+vals('puja').reduce((a,x)=>a+x,0)+' pujas',
+ Travel:()=>'To visit: '+last3(items('places').filter(p=>!p.done),nm),
+ Changes:()=>last3(items('changes'),nm),
+ Productivity:()=>vals('prod').filter(x=>x==='y').length+' productive days'}[n];
+ return w('w2',sec(n,el('p',{textContent:line()}),btn('Open '+n,()=>{tab=n;render()})))}
+const views={
+Today:()=>[...dash(),...pins().map(widget)],
+Study:()=>[target('todo','To do',[['name','Task'],['date','Due date','date']]),
+ target('backlog','Backlogs',[['name','Subject or topic'],['date','Clear by','date'],['pr','Priority',['High','Medium','Low']]]),
+ target('dayT','Day targets',[['name','Target'],['date','Date','date']]),
+ target('weekT','Weekly targets',[['name','Target'],['date','Week starting','date']]),
+ target('monthT','Monthly targets',[['name','Target'],['m','Month',MN]]),
+ list('exams','Upcoming exams',[['name','Exam or subject'],['date','Exam date','date']],{countdown:true})],
+Calendar:()=>{const all=[...items('events'),...items('exams')],has=k=>all.some(e=>e.date===k);
+ return [sec('2027 calendar',el('p',{textContent:'Underlined dates have an event or exam. Select a date, then add an event below.'}),calendar(k=>has(k)?'ev':'',k=>{day=k;manual=true;render()})),list('events','Events on '+day,[['name','Event'],['date','Date','date']],{filter:e=>e.date===day})]},
+Finance:()=>{const sum=t=>items('money').filter(i=>i.type===t).reduce((a,i)=>a+(+i.amt||0),0),r=n=>'₹'+n.toLocaleString('en-IN');
+ return [sec('Year so far',el('div',{className:'stats'},stat(r(sum('Saved')),'saved'),stat(r(sum('Invested')),'invested'),stat(r(sum('Profit')-sum('Loss')),'net profit or loss'))),
+ list('money','Money entries',[['name','Note, such as stock or source'],['amt','Amount in ₹','number'],['type','Type',['Saved','Invested','Profit','Loss']],['date','Date','date']])]},
+Spiritual:()=>[spirit(),
+ list('books','Books (tick when completed)',[['name','Book title']],{check:true}),
+ list('vrat','Special japas and viradhams',[['name','Japa or viradham'],['date','Date','date'],['count','Count or notes']],{check:true})],
+Travel:()=>{const f=[['name','Place'],['note','Why, or a memory']],move={check:true,fav:true};
+ return [list('places','Places to visit (tick once visited)',f,{...move,filter:p=>!p.done}),
+ sec('Places visited',el('ul',{},...items('places').filter(p=>p.done).map(p=>el('li',{textContent:p.name})))),
+ sec('Favourites (tap ☆ on a place)',el('ul',{},...items('places').filter(p=>p.fav).map(p=>el('li',{textContent:'★ '+p.name}))))]},
+Changes:()=>[list('changes','Changes in me',[['name','What changed'],['date','Date','date']])],
+Productivity:()=>{const v=vals('prod'),y=v.filter(x=>x==='y').length;
+ return [productive(),sec('Full year',el('div',{className:'stats'},stat(y,'productive days'),stat(v.length-y,'missed days'),stat(v.length?Math.round(y*100/v.length)+'%':'0%','of marked days')),calendar(k=>({y:'yes',n:'no'})[(get('prod').days||{})[k]]||'',k=>{day=k;manual=true;render()}))]}
+};
+const sortBy=(a,key,o=[])=>{const r=x=>{const i=o.indexOf(key(x));return i<0?999:i};return a.sort((x,y)=>r(x)-r(y))};
+function drag(handle,node,sel,done){handle.onpointerdown=e=>{if(e.button)return;let moved=false;
+ const mv=v=>{if(!moved&&Math.hypot(v.clientX-e.clientX,v.clientY-e.clientY)<8)return;moved=true;node.classList.add('drag');
+  const t=document.elementFromPoint(v.clientX,v.clientY)?.closest(sel);if(t&&t!==node){const all=[...node.parentNode.children];node.parentNode.insertBefore(node,all.indexOf(node)<all.indexOf(t)?t.nextSibling:t)}};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);node.classList.remove('drag');if(moved){dragged=true;setTimeout(()=>dragged=false);done()}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}}
+const keep_=(k,list)=>save('order',{...get('order'),[k]:list});
+function arrange(){const app=$('app'),o=get('order')[tab],secs=[...app.querySelectorAll(':scope>section')];
+ secs.forEach(n=>{const h=n.querySelector('h2');n.dataset.k=h?h.textContent.replace(/\d{4}-\d\d-\d\d/,'').trim():'hero';const g=btn('⠿',null,'grip');g.ariaLabel='Drag to move';n.append(g);
+  drag(g,n,'#app>section',()=>keep_(tab,[...app.querySelectorAll(':scope>section')].map(x=>x.dataset.k)))});
+ app.append(...sortBy(secs,n=>n.dataset.k,o))}
+function render(){const a=document.activeElement,keep=a&&a.id,typed={};document.querySelectorAll('#app .row [id]').forEach(i=>typed[i.id]=i.value);
+ $('nav').replaceChildren(...sortBy(Object.keys(views),n=>n,get('order').menu).map(n=>{const b=btn(n,()=>{if(!dragged){tab=n;render()}},n===tab?'on':'');drag(b,b,'#nav>button',()=>keep_('menu',[...$('nav').children].map(x=>x.textContent)));return b}));
+ if(!ready)return;const pinned=pins().includes(tab);
+ $('app').replaceChildren(...(tab==='Today'?[]:[w('',el('div',{style:'grid-column:1/-1'},btn(pinned?'★ Pinned to home':'☆ Pin to home',()=>save('pins',{t:pinned?pins().filter(x=>x!==tab):[...pins(),tab]}))))]),...views[tab]());
+ $('pick').value=day;arrange();for(const id in typed){const i=$(id);if(i&&i.type!=='date')i.value=typed[id]}if(keep&&$(keep))$(keep).focus()}
+$('pick').onchange=e=>{if(e.target.value){day=e.target.value;manual=true;render()}};
+$('now').onclick=()=>{manual=false;day=todayKey();render()};
+setInterval(()=>{if(!manual&&day!==todayKey()){day=todayKey();render()}},60000);
+function local(){try{Object.assign(D,JSON.parse(localStorage.getItem('p27'))||{})}catch(e){}ready=true;$('msg').textContent='Saved in this browser only.';render()}
+render();
+(async()=>{const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user');
+ if(!user)return local();
+ try{col=db.collection('data/users/'+await user.id());
+  col.onSnapshot(s=>{if(!ready&&s.metadata&&s.metadata.fromCache&&!s.docs.length)return;s.docs.forEach(d=>D[d.id]=d.data());ready=true;$('msg').textContent='Saved privately to your account.';render()},()=>{ready=false;$('msg').textContent='Could not load your data. Reload to try again.'})
+ }catch(e){$('msg').textContent='Could not load your data. Reload to try again.'}})();
+</script>
