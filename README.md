@@ -1,5 +1,8 @@
 # 2027 Planner
 
+## 👉 [Click here to open the planner](https://jkanishksrivatsan.github.io/planner-2027/planner.html)
+
+
 A year planner for 2027, built with help from Claude.
 
 ## Features
